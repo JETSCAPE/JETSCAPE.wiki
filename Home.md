@@ -16,4 +16,4 @@ We have provided at least one method for each of the allowed tasks, so that in s
 choice on what you can do. In some other cases, e.g., initial state, there is only one choice, unless you would like to make your own method. Happy Colliding! 
 
 
-(_We plan to update this wiki from time to time. Please check back here frequently_)
+(_We plan to update this wiki from time to time. Please check back here frequently._)
