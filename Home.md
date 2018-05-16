@@ -9,3 +9,7 @@ JETSCAPE is a modular task based framework: A heavy-ion collision, or a p-p coll
 Each of these tasks can be done using a user defined _method e.g._ energy loss of a hard parton can be carried out using the MATTER, MARTINI, LBT or AdS/CFT module, or any combination thereof, or any user defined method. 
 
 The list of tasks and the method for each task are determined in the test files in the examples directory. 
+
+Changing the tasks is a little involved, you may need to get a hold of one of us to do that. Adding a new method to a task is trivial, just look at any of the test files. 
+
+(_We plan to update this wiki from time to time. Please check back here frequently_)
