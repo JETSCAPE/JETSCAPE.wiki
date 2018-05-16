@@ -12,4 +12,8 @@ The list of tasks and the method for each task are determined in the test files 
 
 Changing the tasks is a little involved, you may need to get a hold of one of us to do that. Adding a new method to a task is trivial, just look at any of the test files. 
 
+We have provided at least one method for each of the allowed tasks, so that in some cases, e.g. in energy-loss there is some
+choice on what you can do. In some other cases, e.g., initial state, there is only one choice, unless you would like to make your own method. Happy Colliding! 
+
+
 (_We plan to update this wiki from time to time. Please check back here frequently_)
