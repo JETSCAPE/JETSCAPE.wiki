@@ -7,4 +7,4 @@ HDF5-DIAG: Error detected in HDF5 (1.10.0-patch1) thread 140376600771392:
 ...
 ```
 
-This is a trivial error that does not affect the physics (it is inherent issue with the event-averaged hydro samples).
+This is a trivial error that does not affect the physics (it is inherent issue with the event-averaged hydro samples -- but has no effect on the output).
