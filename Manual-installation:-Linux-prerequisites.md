@@ -1,0 +1,85 @@
+You may have some of the following packages already installed on your system.
+
+1. Install the following:
+    ```
+    apt-get update && apt-get install -y \
+    cmake \
+    curl \
+    doxygen \
+    g++ \
+    gsl-bin \
+    hdf5-tools \
+    libboost-all-dev \
+    libeigen3-dev \
+    libgsl-dev \
+    libhdf5-serial-dev \
+    libxpm-dev \
+    openmpi-bin \
+    zlib1g-dev 
+    ```
+
+2. Install ROOT6 from source. For example:
+    ```
+    export ROOTSYS="/usr/local/root"
+    export PATH="${ROOTSYS}/bin:${PATH}"
+    export LD_LIBRARY_PATH="${ROOTSYS}/lib:${LD_LIBRARY_PATH}"
+    export PYTHONPATH="${ROOTSYS}/lib"
+    mkdir -p ${ROOTSYS} && mkdir -p ${HOME}/root && cd ${HOME}/root 
+    git clone --depth 1 --branch v6-14-06 https://github.com/root-project/root.git src 
+    mkdir build && cd build 
+    cmake ../src -DCMAKE_INSTALL_PREFIX=${ROOTSYS}
+    make -j8 install
+    rm -r ${HOME}/root
+    ```
+
+3. Install HepMC >=3.1. For example:
+    ```
+    curl -SL http://hepmc.web.cern.ch/hepmc/releases/HepMC3-3.2.0.tar.gz | tar -xvzC /usr/local 
+    cd /usr/local 
+    mkdir hepmc3-build
+    cd hepmc3-build 
+    cmake ../HepMC3-3.1.1 -DCMAKE_INSTALL_PREFIX=/usr/local -DHEPMC3_ENABLE_ROOTIO=ON -DROOT_DIR=${ROOTSYS} -DHEPMC3_BUILD_EXAMPLES=ON 
+    make -j8 install 
+    rm -r /usr/local/hepmc3-build 
+    export LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
+
+4. Install Pythia8 (8.235 is needed by SMASH, and it should be installed in a folder called pythia8235). For example:
+    ```
+    curl -SL http://home.thep.lu.se/~torbjorn/pythia8/pythia8235.tgz | tar -xvzC /usr/local 
+    cd /usr/local/pythia8235 
+    ./configure --enable-shared --prefix=/usr/local/pythia8235 --with-hepmc3=/usr/local/HepMC3-3.1.1 
+    make -j8 
+    make -j8 install
+
+5. Set environmental variables (e.g. in your .bashrc) for cmake to know where things are (needed for SMASH)
+    
+    First, set an environmental variable for your JETSCAPE location: `export JETSCAPE_DIR="/path/to/JETSCAPE"`
+    Then, set the following:
+    ```
+    export SMASH_DIR="${JETSCAPE_DIR}/external_packages/smash/smash_code"
+    export EIGEN3_ROOT /usr/include/eigen3
+    export PYTHIA8DIR /usr/local/pythia8235
+    export PYTHIA8_ROOT_DIR /usr/local/pythia8235
+    ```
+
+6. (Optional) Install FastJet and FastJet Contribs. For example:
+
+    ```
+    curl -SL http://fastjet.fr/repo/fastjet-3.3.2.tar.gz | tar -xvzC /usr/local 
+    cd /usr/local/fastjet-3.3.2 
+    ./configure --prefix=/usr/local 
+    make -j8 
+    make -j8 install
+    rm -r /usr/local/fastjet-3.3.2
+
+    curl -SL http://fastjet.hepforge.org/contrib/downloads/fjcontrib-1.041.tar.gz | tar -xvzC /usr/local 
+    cd /usr/local/fjcontrib-1.041 
+    ./configure 
+    make -j8 
+    make -j8 install
+    rm -r /usr/local/fjcontrib-1.041
+    ```
+
+***
+
+If you encounter any problems, please post an [Issue](https://github.com/JETSCAPE/JETSCAPE/issues).
