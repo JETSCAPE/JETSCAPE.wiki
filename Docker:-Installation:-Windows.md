@@ -1,5 +1,5 @@
 
-Step 1: Install Docker:
+**Step 1: Install Docker:**
 https://docs.docker.com/docker-for-windows/install/
 1.	Double-click Docker Desktop Installer.exe to run the installer.
 If you haven’t already downloaded the installer (Docker Desktop Installer.exe), you can get it from Docker Hub. It typically downloads to your Downloads folder, or you can run it from the recent downloads bar at the bottom of your web browser.
@@ -7,14 +7,15 @@ If you haven’t already downloaded the installer (Docker Desktop Installer.exe)
 3.	Follow the instructions on the installation wizard to authorize the installer and proceed with the install.
 When the installation is successful, click Close to complete the installation process.
 4.	If your admin account is different to your user account, you must add the user to the docker-users group. Run Computer Management as an administrator and navigate to Local Users and Groups > Groups > docker-users. Right-click to add the user to the group. Log out and log back in for the changes to take effect.
-Start Docker Desktop
-Docker Desktop does not start automatically after installation. To start Docker Desktop, search for Docker, and select Docker Desktop in the search results.
- 
+
+**Start Docker Desktop**
+Docker Desktop does not start automatically after installation. To start **Docker Desktop**, search for Docker, and select Docker Desktop in the search results.
+
 When the initialization is complete, Docker Desktop launches the onboarding tutorial. The tutorial includes a simple exercise to build an example Docker image, run it as a container, push and save the image to Docker Hub.
  
 After installing Docker on your local machine, sign up for a Docker ID [https://hub.docker.com/signup]
 
-Step 2: Download JETSCAPE
+**Step 2: Download JETSCAPE**
 The docker container will contain only the pre-requisite environment to build JETSCAPE, but will not actually contain JETSCAPE itself. Rather, we will create a directory on our own machine with the JETSCAPE code, and share this directory with the docker container. This will allow us to build and run JETSCAPE inside the docker container, but to easily edit macros and access the output files on our own machine.
 1.	Make a directory on your machine (which will be shared with the docker container), and clone JETSCAPE into it. (You can use git command tool for convineince)
 mkdir D:\jetscape-docker
@@ -24,7 +25,7 @@ In what follows we assume such a directory at D:\jetscape-docker. You may decide
 2.	Create and start a docker container that contains all of the JETSCAPE pre-reqs:
 docker run -it -v ~/jetscape-docker:D:\jetscape-user --name myJetscape jetscape/base:v1.4
  
-Step 3: Build JETSCAPE
+**Step 3: Build JETSCAPE**
 Installing CMAKE
 You need to have CMAKE installed on your machine before building the JETSCAPE. Go to the
 https://cmake.org/install/ and download the CMake Windows installers.
@@ -36,7 +37,7 @@ cd build
 cmake ..
 make -j4     # Builds using 4 cores; adapt as appropriate
 
-Step 4: Run JETSCAPE
+**Step 4: Run JETSCAPE**
 That's it! You are now inside the docker container, with JETSCAPE and all of its prerequisites installed. You can run JETSCAPE executables or re-compile code. Moreover, since we set up the jetscape-docker folder to be shared between your host and the docker container, you can do text-editing etc. on your host machine, and then immediately build JETSCAPE in the docker container. Output files are also immediately accessible on your host machine if desired.
 To test that everything is working, run an example to generate some pp events:
 cd JETSCAPE/build
