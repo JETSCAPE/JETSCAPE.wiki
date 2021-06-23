@@ -24,20 +24,20 @@ singularity --version
 
 Create a Singularity container of JETSCAPE built from the Docker container available on Docker Hub.  Note that v1.4 does not refer to the version of JETSCAPE.  The versioning on Docker Hub is different.  Using the --sandbox flag creates the JETSCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
 
-This command creates the Singularity container with the required software prerequisites to run JETSCAPE.
+This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  If you have administrative privileges, using **sudo** is preferred.  Building without **sudo** is possible, but might not work on some older kernels.
 ```
-singularity build --sandbox jetbox docker://jetscape/base:v1.4
-```
-
-Shell into the newly built container.  $HOME is mounted by default.
-```
-singularity shell --writable jetbox
+sudo singularity build --sandbox jetbox docker://jetscape/base:v1.4
 ```
 
-Create a directory called rhic_ags_school. CD into that new directory and clone JETSCAPE.
+Shell into the newly built container.  $HOME is mounted by default.  If you have administrative privileges, using **sudo** is preferred.  Running without **sudo** is possible, but might not work on some older kernels.
 ```
-mkdir /rhic_ags_school
-cd rhic_ags_school
+sudo singularity shell --writable jetbox
+```
+
+Create a directory called myJETSCAPE. You can create any directory name you prefer.  CD into the new directory and clone JETSCAPE.
+```
+mkdir /myJETSCAPE
+cd myJETSCAPE
 git clone https://github.com/JETSCAPE/JETSCAPE.git
 ```
 
@@ -47,7 +47,7 @@ cd JETSCAPE
 mkdir build
 cd build
 cmake ..
-make -j
+make -j4    # Builds using 4 cores; adapt as appropriate
 ```
 
 Without leaving the interactive Singularity container, copy the input .xml file from the config directory to the current build directory.  Then runJetscape, passing in the copied .xml file.
