@@ -1,5 +1,3 @@
-# Tips for git management
-
 The recommended way to develop code and request that it be added to the next JETSCAPE release is to develop your code in a public fork of JETSCAPE, and then make a pull request:
 1. First, [fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) JETSCAPE via the github interface.
 2. Next, go to the directory on your machine where you would like to develop your local fork of JETSCAPE, and clone JETSCAPE: 
