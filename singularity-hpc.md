@@ -38,31 +38,11 @@ cmake ..
 make -j4  # Builds using 4 cores; adapt as appropriate
 ```
 
-### Prepare A Sample Configuration File
-
-Copy an .xml file used to run JETSCAPE from the config folder inside the JETSCAPE directory to your home folder.  You can rename myTest.xml to whatever you’d like.
-```
-cp <path to config folder>/config/jetscape_user_PP19.xml myTest.xml
-```
-
-Use whichever text editor you like to change line 7 of the .xml file.
-The original line is:
-```
-<outputfilename>test_out</outputFilename>
-```
-
-Update this to include the path of your home directory (outside of the container).  Save and close the updated .xml file.
-```
-<outputfilename>/<path to your home directory>/test_out</outputFilename>
-```
-
 ### Run JETSCAPE 
 
-Enter the container.  Then navigate to your JETSCAPE installation’s build folder.  Then call the executable, passing in the path to the updated .xml file.
+Without leaving the Singularity container, run JETSCAPE passing in the *jetscape_user_PP19.xml* file from the config directory to test the installation.
+
 ```
-singularity shell jet.sif
-cd /<path to your JETSCAPE installation’s build folder>
-./runJetscape /<path to your home directory>/myTest.xml
+./runJetscape ../config/jetscape_user_PP19.xml
 ```
 
-The output data file will have been created outside the container in your home directory.

@@ -50,10 +50,8 @@ cmake ..
 make -j4    # Builds using 4 cores; adapt as appropriate
 ```
 
-Without leaving the interactive Singularity container, copy the input .xml file from the config directory to the current build directory.  Then runJetscape, passing in the copied .xml file.
+Without leaving the interactive Singularity container, run JETSCAPE passing in the *jetscape_user_PP19.xml* file from the config directory to test the installation.
 
 ```
-cp ../config/jetscape_user_PP19.xml .
-./runJetscape jetscape_user_PP19.xml
-
+./runJetscape ../config/jetscape_user_PP19.xml
 ```
