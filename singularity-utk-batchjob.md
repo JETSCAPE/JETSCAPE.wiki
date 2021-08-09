@@ -97,5 +97,5 @@ singularity exec jet.sif ~/jetjob.sh
 ### Submit the Job
 Execute the *qsub* command from your home directory.
 ```
-qsub jetjob.sh
+qsub jet.job
 ```
