@@ -1,6 +1,6 @@
 # Welcome to the Jet Energy-loss Tomography with a Statistically and Computationally Advanced Program Envelope (JETSCAPE) wiki!
 
-Please see the [Installation](https://github.com/JETSCAPE/JETSCAPE/wiki/JETSCAPE-Installation) page for instructions on installing JETSCAPE.
+Please see the [Installation](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation) page for instructions on installing JETSCAPE.
 
 JETSCAPE is a modular task based framework: A heavy-ion collision, or a p-p collision, is treated as a series of tasks which are called in some pre-specified order. 
 
