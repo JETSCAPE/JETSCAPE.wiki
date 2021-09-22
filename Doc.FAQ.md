@@ -1,3 +1,4 @@
+**Frequently Asked Questions (FAQ)**
 **When I run JETSCAPE with the sample hydro files (examples/get_hydroSample.sh), I encounter a non-fatal error related to HDF5 when executing -- is that a problem?**
 
 ```
