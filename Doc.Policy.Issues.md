@@ -4,8 +4,10 @@
 * by making small issues, you can relate these small units to each other to reach the purpose of the milestone.
 * **Issue-code:** The issue number should look like "GRP.XX.FR.XX.", The first XX is for milestone number in the according to the group, the second XX is for the functional requirement number in the milestone
 * **Description:** A complete description of the issue, what problem it is solving, what would be the probable test to check the functionality of the issue.
-* **Priority:** can be 1 as highest, 2 as medium, and 3 as lowest.
 * **Version:** is the release that this issue is going to be part of it and in its test plan.
+* **Creation Date:** is the date that issue has been created in the format like mm/DD/YYYY
+* **Priority:** can be 1 as highest, 2 as medium, and 3 as lowest.
+
 
 
 
