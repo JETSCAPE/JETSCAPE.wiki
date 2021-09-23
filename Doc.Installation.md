@@ -17,7 +17,7 @@ Another option is to [install JETSCAPE](https://github.com/JETSCAPE/JETSCAPE/wik
 These [installation instructions](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Singularity.HPC) were created using Wayne State University's Grid.  The instructions may need to be adapted to the specific HPC system being used.
 
 ### An Example Use-Case for Running HPC Batch Jobs with JETSCAPE and Singularity
-Different HPC systems have their own unique features and usability requirements.  This [example use-case](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.UsecaseUsingSingularityUtkBatchjob) demonstrates a strategy for running JETSCAPE batch jobs with Singularity on the [ISAAC Open Enclave](https://oit.utk.edu/hpsc/isaac-open/) at [University of Tennessee Knoxville](https://www.utk.edu/).  These instructions will likely require adaptation for other HPC systems or specific project requirements.
+Different HPC systems have their own unique features and usability requirements.  This [example use-case](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Singularity.Usecases.UTK.Batchjob) demonstrates a strategy for running JETSCAPE batch jobs with Singularity on the [ISAAC Open Enclave](https://oit.utk.edu/hpsc/isaac-open/) at [University of Tennessee Knoxville](https://www.utk.edu/).  These instructions will likely require adaptation for other HPC systems or specific project requirements.
 
 ### Manual Installation (not recommended)
 
