@@ -1,7 +1,7 @@
 ### Prerequisites
 
-If you prefer to manually install the pre-requisites, please see the instructions for [macOS](https://github.com/JETSCAPE/JETSCAPE/wiki/Manual-installation:-macOS-prerequisites)
-or [Linux](https://github.com/JETSCAPE/JETSCAPE/wiki/Manual-installation:-Linux-prerequisites).
+If you prefer to manually install the pre-requisites, please see the instructions for [macOS](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Manual.MacOS.Prerequisites)
+or [Linux](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Manual.Linux.Prerequisites).
 
 ### Building JETSCAPE
 
