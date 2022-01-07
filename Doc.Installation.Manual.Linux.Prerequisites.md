@@ -36,11 +36,11 @@ You may have some of the following packages already installed on your system.
 
 3. Install HepMC >=3.1. For example:
     ```
-    curl -SL http://hepmc.web.cern.ch/hepmc/releases/HepMC3-3.2.0.tar.gz | tar -xvzC /usr/local 
+    curl -SL http://hepmc.web.cern.ch/hepmc/releases/HepMC3-3.2.0.tar.gz | tar -xvzC /usr/local
     cd /usr/local 
     mkdir hepmc3-build
     cd hepmc3-build 
-    cmake ../HepMC3-3.1.1 -DCMAKE_INSTALL_PREFIX=/usr/local -DHEPMC3_ENABLE_ROOTIO=ON -DROOT_DIR=${ROOTSYS} -DHEPMC3_BUILD_EXAMPLES=ON 
+    cmake ../HepMC3-3.2.0 -DCMAKE_INSTALL_PREFIX=/usr/local -DHEPMC3_ENABLE_ROOTIO=ON -DROOT_DIR=${ROOTSYS} -DHEPMC3_BUILD_EXAMPLES=ON
     make -j8 install 
     rm -r /usr/local/hepmc3-build 
     export LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
@@ -49,7 +49,7 @@ You may have some of the following packages already installed on your system.
     ```
     curl -SL https://www.pythia.org/download/pythia82/pythia8235.tgz | tar -xvzC /usr/local
     cd /usr/local/pythia8235 
-    ./configure --enable-shared --prefix=/usr/local/pythia8235 --with-hepmc3=/usr/local/HepMC3-3.1.1 
+    ./configure --enable-shared --prefix=/usr/local/pythia8235 --with-hepmc3=/usr/local/HepMC3-3.2.0
     make -j8 
     make -j8 install
 
