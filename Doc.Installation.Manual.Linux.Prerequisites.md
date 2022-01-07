@@ -57,9 +57,9 @@ You may have some of the following packages already installed on your system.
     Then, set the following:
     ```
     export SMASH_DIR="${JETSCAPE_DIR}/external_packages/smash/smash_code"
-    export EIGEN3_ROOT /usr/include/eigen3
-    export PYTHIA8DIR /usr/local/pythia8235
-    export PYTHIA8_ROOT_DIR /usr/local/pythia8235
+    export EIGEN3_ROOT="/usr/include/eigen3"
+    export PYTHIA8DIR="/usr/local/pythia8235"
+    export PYTHIA8_ROOT_DIR="/usr/local/pythia8235"
     ```
 
 6. (Optional) Install FastJet and FastJet Contribs. For example:
