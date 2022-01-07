@@ -4,6 +4,6 @@ For those unfamiliar with Docker: To illustrate what this will look like, consid
 
 [Windows Instruction](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Docker.Windows)
 
-[Linux Instruction](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Docker.MacOS)
+[Linux Instruction](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Docker.Linux)
 
-[Mac Instruction](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Docker.Linux)
+[Mac Instruction](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Docker.MacOS)
