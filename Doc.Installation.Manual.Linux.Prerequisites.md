@@ -47,7 +47,7 @@ You may have some of the following packages already installed on your system.
 
 4. Install Pythia8 (8.235 is needed by SMASH, and it should be installed in a folder called pythia8235). For example:
     ```
-    curl -SL http://home.thep.lu.se/~torbjorn/pythia8/pythia8235.tgz | tar -xvzC /usr/local 
+    curl -SL https://www.pythia.org/download/pythia82/pythia8235.tgz | tar -xvzC /usr/local
     cd /usr/local/pythia8235 
     ./configure --enable-shared --prefix=/usr/local/pythia8235 --with-hepmc3=/usr/local/HepMC3-3.1.1 
     make -j8 
