@@ -1,4 +1,4 @@
-These instruction apply to the Ubuntu distribution.  Installation on other distributions is possible with some modification to these instructions.
+These instructions apply to the Ubuntu distribution.  Installation on other distributions is possible with some modification to these instructions.
 
 You may have some of the following packages already installed on your system.
 
