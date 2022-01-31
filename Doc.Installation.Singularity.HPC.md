@@ -24,7 +24,7 @@ Shell into the newly built container.  $HOME is mounted by default.  You can typ
 ```
 singularity shell jet.sif
 cd /<path to your HPC account home folder>
-mkdir /jetscape
+mkdir jetscape
 cd jetscape
 git clone https://github.com/JETSCAPE/JETSCAPE.git
 ```
