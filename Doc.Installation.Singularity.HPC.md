@@ -2,6 +2,10 @@
 
 These instructions are specifically for installing JETSCAPE using Singularity on an HPC grid where the user does not have root privileges.  It is assumed that Singularity is already installed and available on the HPC and that the user has logged into an interactive Linux shell.
 
+(If you are using Wayne State University HPC, you cannot be on your warrior node, and need to run an executable node command)
+
+`srun -c 2 -q debug --mem=4G -t 2:0:0 --pty bash`
+
 ### Load the Singularity Module
 This step might not be necessary if Singularity is loaded by default on your specific HPC system.
 ```
