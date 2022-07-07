@@ -21,7 +21,7 @@ singularity --version
 
 This command creates the Singularity container with the required software prerequisites to run JETSCAPE.
 ```
-singularity build jet.sif docker://jetscape/base:v1.4
+singularity build jet.sif docker://jetscape/base:stable
 ```
 
 Shell into the newly built container.  $HOME is mounted by default.  You can type pwd to see the path to your current location.

@@ -39,7 +39,7 @@ In what follows we assume such a directory at D:\jetscape-docker. You may decide
 2.	Create and start a docker container that contains all of the JETSCAPE pre-reqs:
 
 ```
-docker run -it -v D:\\jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:v1.4
+docker run -it -v D:\\jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:stable
 ```
 
 **Step 3: Build JETSCAPE**

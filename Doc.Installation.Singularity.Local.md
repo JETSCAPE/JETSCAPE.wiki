@@ -22,11 +22,13 @@ singularity --version
 
 ### Install JETSCAPE in a Singularity Container
 
-Create a Singularity container of JETSCAPE built from the Docker container available on Docker Hub.  Note that v1.4 does not refer to the version of JETSCAPE.  The versioning on Docker Hub is different.  Using the --sandbox flag creates the JETSCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
+Create a Singularity container of JETSCAPE built from the Docker container available on Docker Hub.  Note that tags and container version numbers on Docker Hub (such as **stable** or **v1.4**) do not correspond to tags and version numbers of JETSCAPE.  The versioning on Docker Hub is different.  In most cases, use the **stable** version of the container.
+
+Using the --sandbox flag creates the JETSCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
 
 This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  If you have administrative privileges, using **sudo** is preferred.  Building without **sudo** is possible, but might not work on some older kernels.
 ```
-sudo singularity build --sandbox jetbox docker://jetscape/base:v1.4
+sudo singularity build --sandbox jetbox docker://jetscape/base:stable
 ```
 
 Shell into the newly built container.  $HOME is mounted by default.  If you have administrative privileges, using **sudo** is preferred.  Running without **sudo** is possible, but might not work on some older kernels.
