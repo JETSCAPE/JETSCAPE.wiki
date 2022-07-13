@@ -45,11 +45,12 @@ You may have some of the following packages already installed on your system.
     rm -r /usr/local/hepmc3-build 
     export LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
 
-4. Install Pythia8 (8.235 is needed by SMASH, and it should be installed in a folder called pythia8235). For example:
+4. Install Pythia8 (8.307 is needed by SMASH, and it should be installed in a folder called pythia8307). For example:
     ```
-    curl -SL https://www.pythia.org/download/pythia82/pythia8235.tgz | tar -xvzC /usr/local
-    cd /usr/local/pythia8235 
-    ./configure --enable-shared --prefix=/usr/local/pythia8235 --with-hepmc3=/usr/local/HepMC3-3.2.0
+    export pythiaV="8307"
+    curl -SLk http://pythia.org/download/pythia83/pythia${pythiaV}.tgz | tar -xvzC /usr/local
+    cd /usr/local/pythia${pythiaV}
+    ./configure --enable-shared --prefix=/usr/local/ --with-hepmc3=/usr/local/HepMC3-3.2.0
     make -j8 
     make -j8 install
 
@@ -60,8 +61,8 @@ You may have some of the following packages already installed on your system.
     ```
     export SMASH_DIR="${JETSCAPE_DIR}/external_packages/smash/smash_code"
     export EIGEN3_ROOT="/usr/include/eigen3"
-    export PYTHIA8DIR="/usr/local/pythia8235"
-    export PYTHIA8_ROOT_DIR="/usr/local/pythia8235"
+    export PYTHIA8DIR="/usr/local/pythia8307"
+    export PYTHIA8_ROOT_DIR="/usr/local/pythia8307"
     ```
 
 6. (Optional) Install FastJet and FastJet Contribs. For example:
