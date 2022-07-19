@@ -2,7 +2,7 @@
 
 These instructions are specifically for installing JETSCAPE using Singularity on an HPC grid where the user does not have root privileges.  It is assumed that Singularity is already installed and available on the HPC and that the user has logged into an interactive Linux shell.
 
-(If you are using Wayne State University HPC, you cannot be on your warrior node, and need to run an executable node command)
+(If you are using the Wayne State University HPC, you cannot run computational tasks on the login warrior node, and therefore need to request an interactive node.  This is a SLURM command and might not apply to other facilities with other workload managers.)
 
 `srun -c 2 -q debug --mem=4G -t 2:0:0 --pty bash`
 
@@ -19,8 +19,9 @@ singularity --version
 
 ### Install JETSCAPE Using a Singularity Container
 
-This command creates the Singularity container with the required software prerequisites to run JETSCAPE.
+This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  The .sif file be large (approximately 2 GB).  Ensure sufficient space is available in your user directory. 
 ```
+cd ~
 singularity build jet.sif docker://jetscape/base:stable
 ```
 
