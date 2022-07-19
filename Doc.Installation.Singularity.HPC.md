@@ -19,7 +19,7 @@ singularity --version
 
 ### Install JETSCAPE Using a Singularity Container
 
-This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  The .sif file be large (approximately 2 GB).  Ensure sufficient space is available in your user directory. 
+This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  The .sif file will be large (approximately 2 GB).  Ensure sufficient space is available in your user directory.  If space is limited, an HPC facility might designate scratch space for your use.  This .sif file could be placed there.
 ```
 cd ~
 singularity build jet.sif docker://jetscape/base:stable
