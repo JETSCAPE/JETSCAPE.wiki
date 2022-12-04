@@ -23,7 +23,7 @@ git clone https://github.com/JETSCAPE/JETSCAPE.git
 
 In what follows we assume such a directory at ~/jetscape-docker. You may decide to name your directory something else, but if so please be careful to substitute your directory name appropriately in the instructions below.
 
-2.	Create and start a docker container that contains all of the JETSCAPE pre-reqs:
+2.	Create and start a docker container that contains all of the JETSCAPE pre-reqs.  If installing X-SCAPE, replace **jetscape/base:stable** with **jetscape/base:v1.8** 
 
 ```
 docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape --user $(id -u):$(id -g) jetscape/base:stable
@@ -75,12 +75,12 @@ You may find it useful to keep two terminals open — one inside the docker cont
 
 **Step 3: Build JETSCAPE**
 
-From inside the docker container, we can now build JETSCAPE:
+From inside the docker container, we can now build JETSCAPE.  Note that for use with docker image **v1.8**, C++14 or above is required: -DCMAKE_CXX_STANDARD=14
 ```
 cd JETSCAPE
 mkdir build
 cd build
-cmake ..
+cmake .. -DCMAKE_CXX_STANDARD=14 
 make -j4     # Builds using 4 cores; adapt as appropriate
 ```
 

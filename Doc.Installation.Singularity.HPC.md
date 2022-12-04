@@ -20,6 +20,8 @@ singularity --version
 ### Install JETSCAPE Using a Singularity Container
 
 This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  The .sif file will be large (approximately 2 GB).  Ensure sufficient space is available in your user directory.  If space is limited, an HPC facility might designate scratch space for your use.  This .sif file could be placed there.
+
+Note:  If installing X-SCAPE, replace **jetscape/base:stable** with **jetscape/base:v1.8**
 ```
 cd ~
 singularity build jet.sif docker://jetscape/base:stable
@@ -34,12 +36,12 @@ cd jetscape
 git clone https://github.com/JETSCAPE/JETSCAPE.git
 ```
 
-CD into the cloned repository.  Create a directory called build.  CD into the build directory and build JETSCAPE.
+CD into the cloned repository.  Create a directory called build.  CD into the build directory and build JETSCAPE. Note that for use with docker image **v1.8**, C++14 or above is required: -DCMAKE_CXX_STANDARD=14
 ```
 cd JETSCAPE
 mkdir build
 cd build
-cmake ..
+cmake .. -DCMAKE_CXX_STANDARD=14
 make -j4  # Builds using 4 cores; adapt as appropriate
 ```
 

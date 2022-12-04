@@ -27,6 +27,8 @@ Create a Singularity container of JETSCAPE built from the Docker container avail
 Using the --sandbox flag creates the JETSCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
 
 This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  If you have administrative privileges, using **sudo** is preferred.  Building without **sudo** is possible, but might not work on some older kernels.
+
+Note: If installing X-SCAPE, replace **jetscape/base:stable** with **jetscape/base:v1.8**
 ```
 sudo singularity build --sandbox jetbox docker://jetscape/base:stable
 ```
@@ -43,12 +45,13 @@ cd myJETSCAPE
 git clone https://github.com/JETSCAPE/JETSCAPE.git
 ```
 
-CD into the cloned repository.  Create a directory called build.  CD into the build directory and build JETSCAPE.
+CD into the cloned repository.  Create a directory called build.  CD into the build directory and build JETSCAPE. Note that for use with docker image **v1.8**, C++14 or above is required: -DCMAKE_CXX_STANDARD=14
+
 ```
 cd JETSCAPE
 mkdir build
 cd build
-cmake ..
+cmake .. -DCMAKE_CXX_STANDARD=14
 make -j4    # Builds using 4 cores; adapt as appropriate
 ```
 

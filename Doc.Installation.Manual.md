@@ -11,8 +11,10 @@ Clone JETSCAPE:
 
 Build JETSCAPE:
 
+Note that for use with docker image **v1.8**, C++14 or above is required: -DCMAKE_CXX_STANDARD=14
+
     cd JETSCAPE
     mkdir build
     cd build
-    cmake ..
+    cmake .. -DCMAKE_CXX_STANDARD=14
     make -j4     # Builds using 4 cores; adapt as appropriate
