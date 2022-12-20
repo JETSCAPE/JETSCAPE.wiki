@@ -17,6 +17,8 @@ You may have some of the following packages already installed on your system.
     libhdf5-serial-dev \
     libxpm-dev \
     openmpi-bin \
+    libxft-dev \
+    libxext-dev \
     zlib1g-dev 
     ```
 
@@ -26,43 +28,47 @@ You may have some of the following packages already installed on your system.
     export PATH="${ROOTSYS}/bin:${PATH}"
     export LD_LIBRARY_PATH="${ROOTSYS}/lib:${LD_LIBRARY_PATH}"
     export PYTHONPATH="${ROOTSYS}/lib"
-    mkdir -p ${ROOTSYS} && mkdir -p ${HOME}/root && cd ${HOME}/root 
-    git clone --depth 1 --branch v6-14-06 https://github.com/root-project/root.git src 
-    mkdir build && cd build 
-    cmake ../src -DCMAKE_INSTALL_PREFIX=${ROOTSYS}
+    mkdir -p ${ROOTSYS} && mkdir -p ${HOME}/root && cd ${HOME}/root
+    git clone --branch v6-26-06 --depth=1 https://github.com/root-project/root.git src
+    mkdir build && cd build
+    cmake ../src -DCMAKE_CXX_STANDARD=14 -DCMAKE_INSTALL_PREFIX=${ROOTSYS}
     make -j8 install
     rm -r ${HOME}/root
     ```
 
 3. Install HepMC >=3.1. For example:
     ```
-    curl -SL http://hepmc.web.cern.ch/hepmc/releases/HepMC3-3.2.0.tar.gz | tar -xvzC /usr/local
-    cd /usr/local 
+    curl -SL http://hepmc.web.cern.ch/hepmc/releases/HepMC3-3.2.5.tar.gz | tar -xvzC /usr/local
+    cd /usr/local
     mkdir hepmc3-build
     cd hepmc3-build 
-    cmake ../HepMC3-3.2.0 -DCMAKE_INSTALL_PREFIX=/usr/local -DHEPMC3_ENABLE_ROOTIO=ON -DROOT_DIR=${ROOTSYS} -DHEPMC3_BUILD_EXAMPLES=ON
-    make -j8 install 
+    cmake ../HepMC3-3.2.5 -DCMAKE_INSTALL_PREFIX=/usr/local -DHEPMC3_ENABLE_ROOTIO=ON -DROOT_DIR=${ROOTSYS} -DHEPMC3_BUILD_EXAMPLES=ON
+    make -j8 install
     rm -r /usr/local/hepmc3-build 
     export LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
+    ```
 
 4. Install Pythia8 (8.307 is needed by SMASH, and it should be installed in a folder called pythia8307). For example:
     ```
     export pythiaV="8307"
     curl -SLk http://pythia.org/download/pythia83/pythia${pythiaV}.tgz | tar -xvzC /usr/local
     cd /usr/local/pythia${pythiaV}
-    ./configure --enable-shared --prefix=/usr/local/ --with-hepmc3=/usr/local/HepMC3-3.2.0
+    ./configure --enable-shared --prefix=/usr/local/ --with-hepmc3=/usr/local/HepMC3-3.2.5
     make -j8 
     make -j8 install
+    ```
 
 5. Set environmental variables (e.g. in your .bashrc) for cmake to know where things are (needed for SMASH)
     
     First, set an environmental variable for your JETSCAPE location: `export JETSCAPE_DIR="/path/to/JETSCAPE"`
     Then, set the following:
+
     ```
     export SMASH_DIR="${JETSCAPE_DIR}/external_packages/smash/smash_code"
     export EIGEN3_ROOT="/usr/include/eigen3"
-    export PYTHIA8DIR="/usr/local/pythia8307"
-    export PYTHIA8_ROOT_DIR="/usr/local/pythia8307"
+    export PYTHIA8DIR="/usr/local/"
+    export PYTHIA8="/usr/local/"
+    export PYTHIA8_ROOT_DIR="/usr/local/"
     ```
 
 6. (Optional) Install FastJet and FastJet Contribs. For example:
