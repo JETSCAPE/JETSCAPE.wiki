@@ -2,13 +2,13 @@ The Docker image with JETSCAPE preinstalled is intended for users who would like
 
 Note that this Docker image is currently being tested, and is therefore tagged *beta*.
 
-## Instruciton to run JETSCAPE using a Docker image with JETSCAPE preinstalled
+## Instructions to run JETSCAPE using a Docker image with JETSCAPE preinstalled
 
 It is assumed that Docker is already installed on your Linux or WSL (Windows Subsystem for Linux) system, and a Linux terminal is running.
 
 ## Step 1: Pull the Docker Image
 ```
-docker pull jetscape/xscape_full:beta_v0.2
+docker pull jetscape/jetscape_full:beta_v0.2
 ```
 
 ## Step 2: Run a Container Based on the Image
@@ -35,7 +35,7 @@ After JETSCAPE runs, .dat files will be written to your build folder.
 cd /home/host
 ls
 ```
-cd to the **/home/host** directory.  You should see the files in your host system's home directory.  You can copy files between this mounted directoyr of your host filesystem and the preinstalled JETSCAPE installation at **/home/jetscape-user/JETSCAPE**.
+cd to the **/home/host** directory.  You should see the files in your host system's home directory.  You can copy files between this mounted directory of your host filesystem and the preinstalled JETSCAPE installation at **/home/jetscape-user/JETSCAPE**.
 
 ## Step 6: Exit the Container
 ```
