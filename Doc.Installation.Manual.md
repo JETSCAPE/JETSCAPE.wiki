@@ -11,10 +11,8 @@ Clone JETSCAPE:
 
 Build JETSCAPE:
 
-Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
-
     cd JETSCAPE
     mkdir build
     cd build
-    cmake .. -DCMAKE_CXX_STANDARD=14
+    cmake ..
     make -j4     # Builds using 4 cores; adapt as appropriate

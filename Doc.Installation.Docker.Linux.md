@@ -75,12 +75,12 @@ You may find it useful to keep two terminals open — one inside the docker cont
 
 **Step 3: Build JETSCAPE**
 
-From inside the docker container, we can now build JETSCAPE.  Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
+From inside the docker container, we can now build JETSCAPE.
 ```
 cd JETSCAPE
 mkdir build
 cd build
-cmake .. -DCMAKE_CXX_STANDARD=14 
+cmake ..
 make -j4     # Builds using 4 cores; adapt as appropriate
 ```
 
