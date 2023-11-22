@@ -8,14 +8,14 @@ It is assumed that Docker is already installed on your Linux or WSL (Windows Sub
 
 ## Step 1: Pull the Docker Image
 ```
-docker pull jetscape/jetscape_full:beta_v0.2
+docker pull jetscape/jetscape_full:beta_v0.3
 ```
 
 ## Step 2: Run a Container Based on the Image
 ```
-docker run -it -v ~/:/home/host --name myJetscapeFull jetscape/jetscape_full:beta_v0.2
+docker run -it -v ~/:/home/host --name myJetscapeFull jetscape/jetscape_full:beta_v0.3
 ```
-The above command creates a container based on image *jetscape/jetscape_full:beta_v0.2*.  Your host system's home directory is mounted in the container at **home/host**.  The container is given the name *myJetscapeFull*.
+The above command creates a container based on image *jetscape/jetscape_full:beta_v0.3*.  Your host system's home directory is mounted in the container at **home/host**.  The container is given the name *myJetscapeFull*.
 
 The command prompt will now indicate that you are inside the container.  Typing the **ls** command will show only the JETSCAPE folder. 
 
