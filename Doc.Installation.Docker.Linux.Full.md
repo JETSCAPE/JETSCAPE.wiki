@@ -26,7 +26,7 @@ cd JETSCAPE/build
 
 ## Step 4: Run JETSCAPE
 ```
-./runJetscape ../config/jetscape_user_PP19.xml
+./runJetscape ../config/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml
 ```
 After JETSCAPE runs, .dat files will be written to your build folder.
 
