@@ -1,14 +1,14 @@
-## Example Use-Case for Compiling JETSCAPE and Submitting jobs to the HTCondor Scheduler on the Open Science Grid (OSG) while using a Singularity Image to Satisfy JETSCAPE's Dependencies
+## Example Use-Case for Compiling JETSCAPE or X-SCAPE and Submitting jobs to the HTCondor Scheduler on the Open Science Grid (OSG) while using a Singularity Image to Satisfy the Dependencies
 
 This use-case assumes that you already have an OSG account and have already logged in using an ssh terminal.  If you don't already have an OSG account or have not already logged in, please refer to the OSG's introductory documentation: [OSPool Documentation](https://portal.osg-htc.org/documentation/)
 
 This use-case applies to both JETSCAPE and X-SCAPE.  The repository names and branch names can be adjusted as needed.
 
-### Compiling JETSCAPE on the OSG
+### Compiling JETSCAPE or X-SCAPE on the OSG
 
 On many HPC clusters, the execution node (where the program runs) has access to your user account's home directory.  However, because the OSG is a distributed system, the execution nodes cannot directly access your home directory.  It is therefore necessary to *send* your compiled code to an execution node along with any input files.
 
-These first scripts **jetcomp.submit** and **jetcomp.sh** can be placed in your home directoy and can be used to submit a job that that will clone jetscape, compile it, and return the compiled code to be used in subsequent job submissions.
+These first scripts **jetcomp.submit** and **jetcomp.sh** can be placed in your home directory and can be used to submit a job that that will clone JETSCAPE, compile it, and return the compiled code to be used in subsequent job submissions.
 
 #### jetcomp.submit
 ```
@@ -111,7 +111,7 @@ echo "Archive of the JETSCAPE code created"
 * This is the bash script that was called from the **jetcomp.submit** submission file.  The work of this script is to clone JETSCAPE, check out a desired branch, download the external packages, build JETSCAPE, and create a tar archive of the compiled code to be returned at the end of the job.
 * This script can be modified to clone X-SCAPE instead of JETSCAPE or to checkout a different repository branch.
 
-### Submitting a JETSCAPE Job on the OSG
+### Submitting a JETSCAPE or X-SCAPE Job on the OSG
 
 Now that the JETSCAPE code has been compiled and placed in a tar archive, that tar archive can be passed as input to subsequent jobs.
 
