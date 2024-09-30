@@ -29,9 +29,9 @@ You may have some of the following packages already installed on your system.
 4. Download and install [HepMC >=3.1](http://hepmc.web.cern.ch/hepmc/)
 
     ```
-    wget http://hepmc.web.cern.ch/hepmc/releases/hepmc3.2.0.tgz
-    tar -xvzf hepmc3.2.0.tgz 
-    cd hepmc3.2.0/cmake
+    curl https://hepmc.web.cern.ch/hepmc/releases/HepMC3.2.0.tgz
+    tar -xvzf HepMC3.2.0.tgz 
+    cd HepMC3.2.0/cmake
     cmake ..
     make all install
     ```
