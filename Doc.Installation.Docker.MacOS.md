@@ -27,10 +27,10 @@ In what follows we assume such a directory at ~/jetscape-docker. You may decide 
 docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:v1.11
 ```
 
-If using a computer with an ARM64 architecture, an alternate Docker image is provided with native support for ARM64.  Note that this alternate Docker image does not currently include the Root and Heppy packages.  You may choose to use this image by replacing the above *jetscape/base:v1.11* with *jetscape/base:multi-arch-v.11*.
+If using a computer with an ARM64 architecture, an alternate Docker image is provided with native support for ARM64.  Note that this alternate Docker image does not currently include the Root and Heppy packages.  You may choose to use this image by replacing the above *jetscape/base:v1.11* with *jetscape/base:multi-arch-v1.11*.
 
 ```
-docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:multi-arch-v.11
+docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:multi-arch-v1.11
 ```
 
 **Step 3: Build JETSCAPE**
