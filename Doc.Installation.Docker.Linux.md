@@ -26,14 +26,14 @@ In what follows we assume such a directory at ~/jetscape-docker. You may decide 
 2.	Create and start a docker container that contains all of the JETSCAPE pre-reqs.
 
 ```
-docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape --user $(id -u):$(id -g) jetscape/base:stable
+docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape --user $(id -u):$(id -g) jetscape/base:v1.11
 ```
 
 3.	For details on the compatibility of docker image versions with JETSCAPE versions, please see the jetscape dockerhub page.
 
 This is what the docker run command does:
 
-* docker run creates and starts a new docker container from a pre-defined image jetscape/base:stable, which will be downloaded if necessary.
+* docker run creates and starts a new docker container from a pre-defined image jetscape/base:v1.11, which will be downloaded if necessary.
 
 * -it runs the container with an interactive shell.
 

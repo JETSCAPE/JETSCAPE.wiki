@@ -23,7 +23,7 @@ This command creates the Singularity container with the required software prereq
 
 ```
 cd ~
-singularity build jet.sif docker://jetscape/base:stable
+singularity build jet.sif docker://jetscape/base:v1.11
 ```
 
 Shell into the newly built container.  $HOME is mounted by default.  You can type pwd to see the path to your current location.
