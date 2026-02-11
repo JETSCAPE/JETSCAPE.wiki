@@ -1,4 +1,4 @@
-# JETSCAPE Linux Prerequisites and Installation Instructions
+## JETSCAPE Linux Prerequisites and Installation Instructions
 
 ### Native Installation is not recommended. Please consider using our supported Docker installation method instead.
 
