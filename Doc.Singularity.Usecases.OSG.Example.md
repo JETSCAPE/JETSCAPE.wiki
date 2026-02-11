@@ -16,7 +16,7 @@ universe = vanilla
 executable = jetcomp.sh
 
 Requirements = HAS_SINGULARITY == TRUE
-+SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:v1.11"
++SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:v2.0"
 
 # transfer JETSCAPE from home directory to the worker node
 arguments = $(Cluster) $(Process)
@@ -121,7 +121,7 @@ universe = vanilla
 executable = jetjob.sh
 
 Requirements = HAS_SINGULARITY == TRUE
-+SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:v1.11"
++SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:v2.0"
 
 # transfer JETSCAPE from home directory to the worker node
 OSDF_LOCATION = osdf:///ospool/apXX/data/your_osg_user_name
@@ -244,7 +244,7 @@ universe = vanilla
 executable = jetcomp-alt.sh
 
 Requirements = HAS_SINGULARITY == TRUE
-+SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:v1.11"
++SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:v2.0"
 
 # transfer JETSCAPE from home directory to the worker node
 transfer_input_files = JETSCAPE-ALT.tar.gz
