@@ -6,7 +6,7 @@ Singularity and Docker both provide a container environment in which JETSCAPE ca
 
 ### Instructions to Install and Run JETSCAPE Using Docker
 
-We recommend to [install JETSCAPE](https://github.com/JETSCAPE/JETSCAPE/tree/master/docker) and its pre-requisites using Docker.
+We recommend to [install JETSCAPE](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation.Docker) and its pre-requisites using Docker.
 
 ### Instructions to Install and Run JETSCAPE Using Singularity
 
