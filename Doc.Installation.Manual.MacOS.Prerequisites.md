@@ -1,3 +1,15 @@
+# JETSCAPE MacOS Prerequisites and Installation Instructions
+
+### Native Installation is not recommended. Please consider using our supported Docker installation method instead.
+
+## Current Instructions (for advanced users)
+
+If you do install JETSCAPE natively on MacOS, please refer to our [GitHub Actions YAML](https://github.com/JETSCAPE/JETSCAPE/blob/main/.github/workflows/test-build-macos-native.yaml), which demonstrates a native JETSCAPE build on MacOS.
+
+The instructions below are legacy instructions provided as a reference.
+
+## Legacy Instructions
+
 You may have some of the following packages already installed on your system.
 
 1. Install Xcode 11 from the App Store.

@@ -1,3 +1,15 @@
+# JETSCAPE Linux Prerequisites and Installation Instructions
+
+### Native Installation is not recommended. Please consider using our supported Docker installation method instead.
+
+## Current Instructions (for advanced users)
+
+If you do install JETSCAPE natively on Linux, please refer to the Dockerfile [Dockerfile.jetscape.alma](https://github.com/JETSCAPE/TEST-EXAMPLES/blob/jetscape-4.0.2/docker/full/Dockerfile.jetscape.alma), which demonstrates a native Alma Linux build.
+
+The instructions below are legacy instructions provided as a reference.
+
+## Legacy Instructions
+
 These instructions apply to the Ubuntu distribution.  Installation on other distributions is possible with some modification to these instructions.
 
 You may have some of the following packages already installed on your system.
