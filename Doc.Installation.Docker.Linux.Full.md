@@ -1,14 +1,12 @@
 The Docker image with JETSCAPE preinstalled is intended for users who would like to run JETSCAPE but do not intend to develop JETSCAPE.
 
-Note that this Docker image is currently being tested, and is therefore tagged *beta*.
-
 ## Instructions to run JETSCAPE using a Docker image with JETSCAPE preinstalled
 
 It is assumed that Docker is already installed on your Linux or WSL (Windows Subsystem for Linux) system, and a Linux terminal is running.
 
 ## Step 1: Pull the Docker Image
 ```
-docker pull jetscape/jetscape_full:beta_v0.3
+docker pull jetscape/jetscape_full:v4.0.2
 ```
 
 ## Step 2: Run a Container Based on the Image
