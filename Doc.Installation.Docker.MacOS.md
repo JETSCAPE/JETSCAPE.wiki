@@ -24,14 +24,10 @@ In what follows we assume such a directory at ~/jetscape-docker. You may decide 
 2.	Create and start a docker container that contains all of the JETSCAPE pre-reqs.
 
 ```
-docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:v2.0
+docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:stable
 ```
 
-Starting with *v2.0*, the docker image is multi-arch, and supports both AMD64 and ARM64 (M1/M2) architectures.
-
-```
-docker run -it -v ~/jetscape-docker:/home/jetscape-user --name myJetscape jetscape/base:multi-arch-v2.0
-```
+Starting with [*v2.0*](https://hub.docker.com/r/jetscape/base), the docker image is multi-arch, and supports both AMD64 and ARM64 (M1/M2) architectures.
 
 **Step 3: Build JETSCAPE**
 
