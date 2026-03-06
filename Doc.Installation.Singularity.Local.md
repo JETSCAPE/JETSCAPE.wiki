@@ -29,7 +29,7 @@ Using the --sandbox flag creates the JETSCAPE Singularity container as a writabl
 This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  If you have administrative privileges, using **sudo** is preferred.  Building without **sudo** is possible, but might not work on some older kernels.
 
 ```
-sudo singularity build --sandbox jetbox docker://jetscape/base:v2.0
+sudo singularity build --sandbox jetbox docker://jetscape/base:stable
 ```
 
 Shell into the newly built container.  $HOME is mounted by default.  If you have administrative privileges, using **sudo** is preferred.  Running without **sudo** is possible, but might not work on some older kernels.
