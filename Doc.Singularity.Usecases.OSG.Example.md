@@ -213,7 +213,7 @@ echo "Job completed"
 
 # move any files beginning with test_out into the per-job output directory
 echo "Moving output files into ${OUT_DIR}..."
-mv ${_CONDOR_SCRATCH_DIR}/X-SCAPE/build/test_out* "${OUT_DIR}/" 2>/dev/null || true
+mv ${_CONDOR_SCRATCH_DIR}/JETSCAPE/build/test_out* "${OUT_DIR}/" 2>/dev/null || true
 echo "Output files moved"
 
 # archive the per-job output directory using the cluster/proc ids
