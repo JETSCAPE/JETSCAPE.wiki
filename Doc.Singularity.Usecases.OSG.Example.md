@@ -53,6 +53,8 @@ queue 1
 
 * The line `OSDF_LOCATION = osdf:///ospool/apXX/data/your_osg_user_name` defines the location of your "public" folder.  The OSG requires large files (over 1GB) to be placed in your public folder instead of your private home directory.  More details about this can be found [here](https://portal.osg-htc.org/documentation/htc_workloads/managing_data/osdf/).
 
+  When replacing OSDF files, updated files with the same name might not propogate immediately, and worker nodes may therefore run cached or outdated versions. It's best to use different file names when replacing files such replacing EXAMPLE_v1.tar.gz with EXAMPLE_v2.tar.gz.
+
   On the above line, change *your_osg_user_name* to your OSG user name, and change **XX** to the specific AP number that the OSG assigned to your login node.  You can move to your OSDF directory with `cd /ospool/apXX/data/your_osg_user_name/` and return to your home directory with `cd /home/your_osg_user_name`. Preset environment variables `$HOME` and `$DATA` may also be used to switch between the home directory and the OSDF directory.
 
 * The line `transfer_output_remaps = "JETSCAPE-EXE.tar.gz=$(OSDF_LOCATION)/JETSCAPE-EXE.tar.gz"` remaps the output file from being placed in your home directory to being placed in the public OSDF space.  If you expect your output file to be under 1GB, you can omit this `transfer_output_remaps` line and the file will be placed in your home directory.
@@ -98,7 +100,7 @@ mkdir build
 cd build
 export SMASH_DIR="${_CONDOR_SCRATCH_DIR}/JETSCAPE/external_packages/smash/smash_code"
 cmake .. -DUSE_MUSIC=ON -DUSE_ISS=ON -DUSE_FREESTREAM=ON -DUSE_SMASH=ON
-make
+make -j$(nproc)
 echo "JETSCAPE code built"
 
 # create an archive of the JETSCAPE code (built on the execute node)
@@ -109,7 +111,7 @@ echo "Archive of the JETSCAPE code created"
 ```
 
 * This is the bash script that was called from the **jetcomp.submit** submission file.  The work of this script is to clone JETSCAPE, check out a desired branch, download the external packages, build JETSCAPE, and create a tar archive of the compiled code to be returned at the end of the job.
-* This script can be modified to clone X-SCAPE instead of JETSCAPE or to checkout a different repository branch.
+* This script can be modified to clone X-SCAPE or JETSCAPE or to checkout a different repository branch.
 
 ### Submitting a JETSCAPE or X-SCAPE Job on the OSG
 
@@ -136,8 +138,9 @@ output = $(ClusterId)_$(ProcId)/output.txt
 error = job_$(Cluster)_$(Process).err
 log = job_$(Cluster)_$(Process).log
 
-transfer_output_files = test_out.tar.gz
-transfer_output_remaps = "test_out.tar.gz = $(ClusterId)_$(ProcId)/test_out.tar.gz"
+# Produce a per-job archive filename so multiple queued jobs don't conflict
+transfer_output_files = test_out_$(ClusterId)_$(ProcId).tar.gz
+transfer_output_remaps = "test_out_$(ClusterId)_$(ProcId).tar.gz = $(ClusterId)_$(ProcId)/test_out.tar.gz"
 
 JobDurationCategory = "Medium"
 
@@ -145,7 +148,7 @@ request_memory = 8.0GB
 request_disk = 4.0GB
 request_cpus = 1
 
-queue 4
+queue 2
 ```
 
 * This is the script that will be submitted to the scheduler to run JETSCAPE.
@@ -158,7 +161,7 @@ queue 4
 
 * Because this example doesn't expect the archived output files to be greater than 1GB, OSDF is not specified in the `transfer_output_remaps`.
 
-* `queue 4` means that four instances of this submission will run with the same input parameters.  If you need each submission to have distinct input parameters, the OSG describes various approaches [here](https://portal.osg-htc.org/documentation/htc_workloads/submitting_workloads/submit-multiple-jobs/).
+* `queue 2` means that two instances of this submission will run with the same input parameters.  If you need each submission to have distinct input parameters, the OSG describes various approaches [here](https://portal.osg-htc.org/documentation/htc_workloads/submitting_workloads/submit-multiple-jobs/).
 
 * Submit this job to the scheduler from your home directory using this command:  `condor_submit jetjob.submit`
 
@@ -264,7 +267,7 @@ executable = jetcomp-alt.sh
 Requirements = HAS_SINGULARITY == TRUE
 +SingularityImage = "/cvmfs/singularity.opensciencegrid.org/jetscape/base:stable"
 
-# transfer JETSCAPE from home directory to the worker node
+# transfer JETSCAPE or X-SCAPE from home directory to the worker node
 transfer_input_files = JETSCAPE-ALT.tar.gz
 arguments = $(Cluster) $(Process)
 
